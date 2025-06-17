@@ -6,7 +6,7 @@
 % causes clumping (inverse KFF), and KFF < 1 causes anti-clumping (normal
 % KFF).
 
-function [D13CH3D,R13D] = ...
+function [D13CH3D,R13D,a132kf,a132kr] = ...
     isoModelClumped_13D(Tc,R2_H2O,R2_H2,R13_CO2,f,phiF,phiR,a2kinf,a13kinf)
 %        
 % Output

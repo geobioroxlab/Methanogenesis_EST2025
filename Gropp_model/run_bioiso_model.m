@@ -7,7 +7,7 @@ clear
 % DEFINE ENVIRONMENTAL CONDITIONS
 sims = 50;
 H2   = logspace(-8,-3,sims);           
-CO2  = repmat(1e-2,1,sims);
+CO2  = repmat(1e-3,1,sims);
 CH4  = repmat(1e-5,1,sims);
 Tc   = 35;
 Tk   = Tc + 273.15;
@@ -94,3 +94,5 @@ for i = 1:4
     ax.FontSize = 13;
     box off
 end
+
+[oD13CH3D,oR13D,oa132kf,oa132kr]=isoModelClumped_13D(Tc,R_H2O,R_H2,R_13CCO2,Rev,J_F,J_R,KFF_2H,1./KFF_13C);
