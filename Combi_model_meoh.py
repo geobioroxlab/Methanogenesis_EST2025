@@ -331,13 +331,13 @@ def calc_acet(d13C1,d13C2,dD1,dD2,d13CD1,d13CD2,dDD1,dDD2,fmix):
 
 def quick_plot(ax,y):
     ax.errorbar(MeOH['dD_H2O'].iloc[0], iso50[y],xerr=MeOH['dse_H2O'].iloc[0],yerr=0,
-                markersize=16,label='Methylotrophic (' +r'$r$ ='+str(mixing_ratio[i])+')', fmt='o', 
+                markersize=24,label='Methylotrophic (' +r'$r$ ='+str(mixing_ratio[i])+')', fmt='o', 
                 markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
     ax.errorbar(MeOH_3000['dD_H2O'].iloc[0],iso3000[y],xerr=MeOH_3000['dse_H2O'].iloc[0],yerr=0,
-                    markersize=16,fmt='o', 
+                    markersize=24,fmt='o', 
                     markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
     ax.errorbar(MeOH_8000['dD_H2O'].iloc[0],iso8000[y],xerr=MeOH_8000['dse_H2O'].iloc[0],yerr=0,
-                    markersize=16,fmt='o', 
+                    markersize=24,fmt='o', 
                     markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
     ax.set_xlim([-450,9000])
     ax.xaxis.set_minor_locator(MultipleLocator(400))   
@@ -346,15 +346,16 @@ def quick_plot(ax,y):
     ax.set_xlabel(r'$\delta$D$_{\rm H_2O}$' ' (\u2030)',fontdict=font_labels)
 
 def quick_plot_star(ax,y):
+    transparency=1.0
     ax.errorbar(MeOH['dD_H2O'].iloc[0], iso50[y],xerr=MeOH['dse_H2O'].iloc[0],yerr=0.0,
-                markersize=40,label='Methylotrophic (' +r'$r$ ='+str(mixing_ratio[i])+')', fmt='*', 
-                markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, zorder=10)
+                markersize=60,label='Methylotrophic (' +r'$r$ ='+str(mixing_ratio[i])+')', fmt='*', 
+                markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=transparency, zorder=10)
     ax.errorbar(MeOH_3000['dD_H2O'].iloc[0],iso3000[y],xerr=MeOH_3000['dse_H2O'].iloc[0],yerr=0,
-                    markersize=40,fmt='*', 
-                    markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5,  zorder=10)
+                    markersize=60,fmt='*', 
+                    markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5,  alpha=transparency, zorder=10)
     ax.errorbar(MeOH_8000['dD_H2O'].iloc[0],iso8000[y],xerr=MeOH_8000['dse_H2O'].iloc[0],yerr=0,
-                    markersize=40,fmt='*', 
-                    markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, zorder=10)
+                    markersize=60,fmt='*', 
+                    markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=transparency, zorder=10)
     ax.set_xlim([-450,9000])
     ax.xaxis.set_minor_locator(MultipleLocator(400))   
     ax.tick_params(which='major',direction='out', top=True, right=True, length=8, width=2.5, labelsize=32)
@@ -503,10 +504,10 @@ for i in range(len(mixing_ratio)):
         print(iso50)
         print(iso3000)
         print(iso8000) 
-ax_C_dD.legend(fontsize=25)
-# frac.savefig('MeOH_model_H.pdf', bbox_inches='tight')
-# C_dD.savefig('MeOH_model_C.pdf', bbox_inches='tight')
-# CD_dD.savefig('MeOH_model_CD.pdf', bbox_inches='tight')
-# DD_dD.savefig('MeOH_model_DD.pdf', bbox_inches='tight')
+ax_C_dD.legend(fontsize=32)
+frac.savefig('MeOH_model_H.pdf', bbox_inches='tight')
+C_dD.savefig('MeOH_model_C.pdf', bbox_inches='tight')
+CD_dD.savefig('MeOH_model_CD.pdf', bbox_inches='tight')
+DD_dD.savefig('MeOH_model_DD.pdf', bbox_inches='tight')
 # regMeOH.savefig('regMeOH.pdf', bbox_inches='tight')
 

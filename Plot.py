@@ -229,45 +229,46 @@ ax_frac.legend(fontsize=20)
 frac.savefig('frac.pdf',bbox_inches='tight')
 # define a function to plot isotope-dD_H2O ax:axis, y: the isotope signauture to plot with ys: the error
 def quick_plot2(ax,y,ys):
+    a=1.0
     ax.errorbar(H2CO2['dD_H2O'].iloc[sH2CO2],H2CO2[y].iloc[sH2CO2],xerr=H2CO2['dse_H2O'].iloc[sH2CO2],yerr=H2CO2[ys].iloc[sH2CO2],
-                markersize=16,label=r'H$_2$/CO$_2$ (${\it M. barkeri}$)', fmt='s', 
-                markerfacecolor='yellow', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
+                markersize=24,label=r'H$_2$/CO$_2$ (${\it M. barkeri}$)', fmt='s', 
+                markerfacecolor='yellow', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a)
     ax.errorbar(H2CO2_3000['dD_H2O'],H2CO2_3000[y],xerr=H2CO2_3000['dse_H2O'],yerr=H2CO2_3000[ys],
-                    markersize=16,fmt='s', 
-                    markerfacecolor='yellow', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
+                    markersize=24,fmt='s', 
+                    markerfacecolor='yellow', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a)
     ax.errorbar(H2CO2_8000['dD_H2O'],H2CO2_8000[y],xerr=H2CO2_8000['dse_H2O'],yerr=H2CO2_8000[ys],
-                    markersize=16,fmt='s', 
-                    markerfacecolor='yellow', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
+                    markersize=24,fmt='s', 
+                    markerfacecolor='yellow', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a)
     # ax.errorbar(H2CO2['dD_H2O'].iloc[nsH2CO2],H2CO2[y].iloc[nsH2CO2],xerr=H2CO2['dse_H2O'].iloc[nsH2CO2],yerr=H2CO2[ys].iloc[nsH2CO2],
     #             markersize=16,label=r'H$_2$/CO$_2$ (${\it M. mazei}$)', fmt='s', 
     #             markerfacecolor='gray', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, zorder=-1)
     ax.errorbar(MeOH_LT['dD_H2O'].iloc[sMeOH],MeOH_LT[y].iloc[sMeOH],xerr=MeOH_LT['dse_H2O'].iloc[sMeOH],yerr=MeOH_LT[ys].iloc[sMeOH], 
-                    markersize=16,label=r'CH$_3$OH (${\it M. barkeri}$)', fmt='o', 
-                    markerfacecolor='blue', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
+                    markersize=24,label=r'CH$_3$OH (${\it M. barkeri}$)', fmt='o', 
+                    markerfacecolor='blue', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a)
     ax.errorbar(MeOH_3000['dD_H2O'],MeOH_3000[y],xerr=MeOH_3000['dse_H2O'],yerr=MeOH_3000[ys], 
-                    markersize=16,fmt='o', 
-                    markerfacecolor='blue', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
+                    markersize=24,fmt='o', 
+                    markerfacecolor='blue', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a)
     ax.errorbar(MeOH_8000['dD_H2O'],MeOH_8000[y],xerr=MeOH_8000['dse_H2O'],yerr=MeOH_8000[ys], 
-                    markersize=16,fmt='o', 
-                    markerfacecolor='blue', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
+                    markersize=24,fmt='o', 
+                    markerfacecolor='blue', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a)
     ax.errorbar(Acet['dD_H2O'],Acet[y],xerr=Acet['dse_H2O'],yerr=Acet[ys], 
-                    markersize=16,label=r'Acetate (${\it M. barkeri}$)', fmt='D', 
-                    markerfacecolor='cyan', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
+                    markersize=24,label=r'Acetate (${\it M. barkeri}$)', fmt='D', 
+                    markerfacecolor='cyan', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a)
     ax.errorbar(Acet_3000['dD_H2O'],Acet_3000[y],xerr=Acet_3000['dse_H2O'],yerr=Acet_3000[ys], 
-                    markersize=16,fmt='D', 
-                    markerfacecolor='cyan', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
+                    markersize=24,fmt='D', 
+                    markerfacecolor='cyan', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a)
     ax.errorbar(Acet_8000['dD_H2O'],Acet_8000[y],xerr=Acet_8000['dse_H2O'],yerr=Acet_8000[ys], 
-                    markersize=16,fmt='D', 
-                    markerfacecolor='cyan', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)  
+                    markersize=24,fmt='D', 
+                    markerfacecolor='cyan', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a)  
     ax.errorbar(MeOH_LT['dD_H2O'].iloc[nsMeOH],MeOH_LT[y].iloc[nsMeOH],xerr=MeOH_LT['dse_H2O'].iloc[nsMeOH],yerr=MeOH_LT[ys].iloc[nsMeOH], 
-                    markersize=16,label=r'CH$_3$OH (${\it M. mazei}$)', fmt='o', 
-                    markerfacecolor='gray', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, zorder=-1)
+                    markersize=24,label=r'CH$_3$OH (${\it M. mazei}$)', fmt='o', 
+                    markerfacecolor='gray', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a, zorder=-1)
     ax.errorbar(MeOH_HT['dD_H2O'],MeOH_HT[y],xerr=MeOH_HT['dse_H2O'],yerr=MeOH_HT[ys], 
-                    markersize=16,label=r'CH$_3$OH (65 $^{\rm o}$C)', fmt='^', 
-                    markerfacecolor='gray', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, zorder=-1)  
+                    markersize=24,label=r'CH$_3$OH (65 $^{\rm o}$C)', fmt='^', 
+                    markerfacecolor='gray', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a, zorder=-1)  
     ax.errorbar(MeOH_H2['dD_H2O'],MeOH_H2[y],xerr=MeOH_H2['dse_H2O'],yerr=MeOH_H2[ys], 
-                markersize=16,label=r'CH$_3$OH + H$_2$', fmt='v', 
-                markerfacecolor='gray', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, zorder=-1)
+                markersize=24,label=r'CH$_3$OH + H$_2$', fmt='v', 
+                markerfacecolor='gray', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, alpha=a, zorder=-1)
   
     ax.set_xlim([-450,9000])
     ax.xaxis.set_minor_locator(MultipleLocator(400))   
@@ -289,7 +290,7 @@ quick_plot2(ax_C_dD,'d13C_CH4','cse')
 ax_C_dD.set_ylabel(r'$\delta^{13}$C$_{\rm CH_4}$'+' (\u2030)',fontdict=font_labels)
 ax_C_dD.set_ylim([-140,-40])
 ax_C_dD.yaxis.set_minor_locator(MultipleLocator(4))
-ax_C_dD.legend(fontsize=25)
+ax_C_dD.legend(fontsize=28)
 quick_plot2(ax_CD_dD,'D13CH3D','13CDse')
 # ax_CD_dD.plot(dD_H2O_m,p1[:,2],linewidth=3.5,color='black')
 # ax_CD_dD.fill_between(dD_H2O_m,p1[:,2]-ep1[:,2],p1[:,2]+ep1[:,2],color='red',alpha=0.3,zorder=-2)

@@ -382,13 +382,13 @@ aDs=np.average(aDs)
 # ----------------------------- Plotting -------------------------------------
 def quick_plot2(ax,y):
     ax.errorbar(Acet['dD_H2O'].iloc[0], iso50[y],xerr=Acet['dse_H2O'].iloc[0],yerr=0,
-                markersize=16,label='Acetoclastic (' +r'$r$ ='+str(mixing_ratio[i])+')', fmt='D', 
+                markersize=24,label='Acetoclastic (' +r'$r$ ='+str(mixing_ratio[i])+')', fmt='D', 
                 markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
     ax.errorbar(Acet_3000['dD_H2O'].iloc[0],iso3000[y],xerr=Acet_3000['dse_H2O'].iloc[0],yerr=0,
-                    markersize=16,fmt='D', 
+                    markersize=24,fmt='D', 
                     markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
     ax.errorbar(Acet_8000['dD_H2O'].iloc[0],iso8000[y],xerr=Acet_8000['dse_H2O'].iloc[0],yerr=0,
-                    markersize=16,fmt='D', 
+                    markersize=24,fmt='D', 
                     markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
     ax.set_xlim([-450,9000])
     ax.xaxis.set_minor_locator(MultipleLocator(400))   
@@ -398,13 +398,13 @@ def quick_plot2(ax,y):
 
 def quick_plot_star(ax,y):
     ax.errorbar(Acet['dD_H2O'].iloc[0], iso50[y],xerr=Acet['dse_H2O'].iloc[0],yerr=0.0,
-                markersize=40,label='Acetoclastic (' +r'$r$ ='+str(mixing_ratio[i])+')', fmt='*', 
+                markersize=60,label='Acetoclastic (' +r'$r$ ='+str(mixing_ratio[i])+')', fmt='*', 
                 markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, zorder=10)
     ax.errorbar(Acet_3000['dD_H2O'].iloc[0],iso3000[y],xerr=Acet_3000['dse_H2O'].iloc[0],yerr=0,
-                    markersize=40,fmt='*', 
+                    markersize=60,fmt='*', 
                     markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5,  zorder=10)
     ax.errorbar(Acet_8000['dD_H2O'].iloc[0],iso8000[y],xerr=Acet_8000['dse_H2O'].iloc[0],yerr=0,
-                    markersize=40,fmt='*', 
+                    markersize=60,fmt='*', 
                     markerfacecolor=a, markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5, zorder=10)
     ax.set_xlim([-450,9000])
     ax.xaxis.set_minor_locator(MultipleLocator(400))   
@@ -414,13 +414,13 @@ def quick_plot_star(ax,y):
 
 def plot_original(ax,y):
     ax.errorbar(Acet['dD_H2O'],Acet[y], xerr=0.0, yerr=0.0,
-                markersize=16,label='Acetoclastic (original)', fmt='D', 
+                markersize=24,label='Acetoclastic (original)', fmt='D', 
                 markerfacecolor='0.0', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
     ax.errorbar(Acet_3000['dD_H2O'],Acet_3000[y], xerr=0.0, yerr=0.0,
-                markersize=16, fmt='D', 
+                markersize=24, fmt='D', 
                 markerfacecolor='0.0', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
     ax.errorbar(Acet_8000['dD_H2O'],Acet_8000[y], xerr=0.0, yerr=0.0,
-                markersize=16, fmt='D', 
+                markersize=24, fmt='D', 
                 markerfacecolor='0.0', markeredgecolor='black',markeredgewidth=2.5,ecolor='black',elinewidth=2.5)
 
 def quick_plot_reg(ax):
@@ -496,7 +496,7 @@ ax_C_dD.fill_between(dD_H2O_m,p1[:,0]-2*ep1[:,0],p1[:,0]+2*ep1[:,0],color='red',
 ax_C_dD.set_ylabel(r'$\delta^{13}$C$_{\rm CH_4}$'+' (\u2030)',fontdict=font_labels)
 ax_C_dD.set_ylim([-100, -30])
 ax_C_dD.yaxis.set_minor_locator(MultipleLocator(2))
-ax_C_dD.legend(fontsize=25)
+ax_C_dD.legend(fontsize=32)
 
 ax_CD_dD.plot(dD_H2O_m,p1[:,2],linewidth=3.5,color='black')
 ax_CD_dD.fill_between(dD_H2O_m,p1[:,2]-ep1[:,2],p1[:,2]+ep1[:,2],color='red',alpha=0.3,zorder=-2)
@@ -529,9 +529,9 @@ ax_regAcet.errorbar(H2O_MeOH+1000, CH4_MeOH+1000, xerr=eH2O_MeOH,yerr=[0]*3, mar
 ax_regAcet.legend(fontsize=22)
 plt.show()
 
-# frac.savefig('Acet_model_H.pdf', bbox_inches='tight')
-# C_dD.savefig('Acet_model_C.pdf', bbox_inches='tight')
-# CD_dD.savefig('Acet_model_CD.pdf', bbox_inches='tight')
-# DD_dD.savefig('Acet_model_DD.pdf', bbox_inches='tight')
+frac.savefig('Acet_model_H.pdf', bbox_inches='tight')
+C_dD.savefig('Acet_model_C.pdf', bbox_inches='tight')
+CD_dD.savefig('Acet_model_CD.pdf', bbox_inches='tight')
+DD_dD.savefig('Acet_model_DD.pdf', bbox_inches='tight')
 # regAcet.savefig('reg.pdf', bbox_inches='tight')
 

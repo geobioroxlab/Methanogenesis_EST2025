@@ -150,7 +150,7 @@ font_ticks = {'family': 'sans serif',
                 }
 
 plt.rcParams['savefig.facecolor']='white'
-data = pd.read_csv('isotope_data.csv')
+data = pd.read_csv('isotope_data_full.csv')
 equib = pd.read_csv('equilibrium.csv')
 # Data grouping
 MeOH_H2=data[data['Label']=='1HL'] # MeOH + H2
@@ -240,41 +240,41 @@ for i in range(len(equib)):
 # ax.scatter(H2CO2['D13CH3D'],H2CO2['D12CH2D2'])
 # ax.scatter(MeOH['D13CH3D'],MeOH['D12CH2D2'])
 # ax.scatter(H2CO2_HT['D13CH3D'],H2CO2_HT['D12CH2D2'])
-ax.scatter(H2CO2_end[2],H2CO2_end[3], color='yellow',s=240, marker='s', edgecolors='black',
+ax.scatter(H2CO2_end[2],H2CO2_end[3], color='yellow',s=360, marker='s', edgecolors='black',
            label=r'Hydrogenotrophic ($M. barkeri$)')
-ax.scatter(H2CO2_end2[2], H2CO2_end2[3], color='red', s=240, marker='s', edgecolors='black',
+ax.scatter(H2CO2_end2[2], H2CO2_end2[3], color='red', s=360, marker='s', edgecolors='black',
            label=r'Hydrogenotrophic (hyperthermopilic)')
-ax.scatter(mix_MeOH_end[2],mix_MeOH_end[3], color='white', s=300, marker='^', edgecolors='black',
+ax.scatter(mix_MeOH_end[2],mix_MeOH_end[3], color='white', s=420, marker='^', edgecolors='black',
            label=r'Methylotrophic (measured)')
-ax.scatter(MeOH_pure[2],MeOH_pure[3], color='blue', s=240, marker='^', edgecolors='black',
+ax.scatter(MeOH_pure[2],MeOH_pure[3], color='blue', s=360, marker='^', edgecolors='black',
            label=r'Methylotrophic (pure)')
-ax.scatter(Acet_end[2],Acet_end[3], color='white', s=300, marker='D', edgecolors='black',
+ax.scatter(Acet_end[2],Acet_end[3], color='white', s=420, marker='D', edgecolors='black',
            label=r'Acetoclastic (measured)')
-ax.scatter(Acet_pure[2],Acet_pure[3], color='cyan', s=240, marker='D', edgecolors='black',
+ax.scatter(Acet_pure[2],Acet_pure[3], color='cyan', s=360, marker='D', edgecolors='black',
            label=r'Acetoclastic (pure)')
-ax.scatter(TMB['D13CH3D'],TMB['D12CH2D2'], color='white', s=300, marker='v', edgecolors='black',
+ax.scatter(TMB['D13CH3D'],TMB['D12CH2D2'], color='white', s=420, marker='v', edgecolors='black',
            label=r'Methoxydotrophic (measured)')
-ax.scatter(TMB_pure[2],TMB_pure[3], color='purple', s=240, marker='v', edgecolors='black',
+ax.scatter(TMB_pure[2],TMB_pure[3], color='purple', s=360, marker='v', edgecolors='black',
            label=r'Methoxydotrophic (pure)')
-ax.errorbar(Env_P['D13CH3D'],Env_P['D12CH2D2'],xerr=Env_P['13CDse'],yerr=Env_P['DDse'], markersize=10,label=r'Environmental samples (Previous)', fmt='D', 
+ax.errorbar(Env_P['D13CH3D'],Env_P['D12CH2D2'],xerr=Env_P['13CDse'],yerr=Env_P['DDse'], markersize=14,label=r'Environmental samples (Previous)', fmt='D', 
             markerfacecolor='gray', alpha=0.7, markeredgecolor='black',markeredgewidth=2.5, ecolor='black', elinewidth=2.5, zorder=-3)
-ax.errorbar(Env_coalbed['D13CH3D'],Env_coalbed['D12CH2D2'],xerr=Env_coalbed['13CDse'],yerr=Env_coalbed['DDse'], markersize=10,label=r'Incubation with coal (Previous)', fmt='v', 
+ax.errorbar(Env_coalbed['D13CH3D'],Env_coalbed['D12CH2D2'],xerr=Env_coalbed['13CDse'],yerr=Env_coalbed['DDse'], markersize=14,label=r'Incubation with coal (Previous)', fmt='v', 
             markerfacecolor='gray', alpha=0.7, markeredgecolor='black',markeredgewidth=2.5, ecolor='black', elinewidth=2.5, zorder=-3)
 # ax.scatter(TMB_pure2[2],TMB_pure2[3], color='purple', s=240, marker='v', edgecolors='black',
 #            label=r'Methoxydotrophic 2 (pure)')
 ax.plot(D13CD_MeOH, DDD_MeOH, '--',color='blue', zorder=-2, 
-        linewidth=2.5, label='Hydrogenotrophic + Methylotrophic')
-ax.scatter(D13CD_MeOH[::2], DDD_MeOH[::2],color='blue',s=90,zorder=-2)
+        linewidth=3.0, label='Hydrogenotrophic + Methylotrophic')
+ax.scatter(D13CD_MeOH[::2], DDD_MeOH[::2],color='blue',s=120,zorder=-2)
 ax.plot(D13CD_MeOH2, DDD_MeOH2, '--',color='blue', zorder=-2)
-ax.scatter(D13CD_MeOH2[::2], DDD_MeOH2[::2],color='blue',s=90,zorder=-2)
+ax.scatter(D13CD_MeOH2[::2], DDD_MeOH2[::2],color='blue',s=120,zorder=-2)
 ax.plot(D13CD_Acet, DDD_Acet, '--',color='green', zorder=-2,
-        linewidth=2.5, label='Hydrogenotrophic + Acetoclastic')
-ax.scatter(D13CD_Acet[::2], DDD_Acet[::2],color='green', s=90,zorder=-2)
+        linewidth=3.0, label='Hydrogenotrophic + Acetoclastic')
+ax.scatter(D13CD_Acet[::2], DDD_Acet[::2],color='green', s=120,zorder=-2)
 ax.plot(D13CD_Acet2, DDD_Acet2, '--',color='green', zorder=-2)
-ax.scatter(D13CD_Acet2[::2], DDD_Acet2[::2],color='green', s=90,zorder=-2)
+ax.scatter(D13CD_Acet2[::2], DDD_Acet2[::2],color='green', s=120,zorder=-2)
 ax.plot(D13CD_TMB, DDD_TMB, '--',color='purple', zorder=-2,
-        linewidth=2.5, label='Hydrogenotrophic + Methoxydotrophic')
-ax.scatter(D13CD_TMB[::2], DDD_TMB[::2],color='purple', s=90,zorder=-2)
+        linewidth=3.0, label='Hydrogenotrophic + Methoxydotrophic')
+ax.scatter(D13CD_TMB[::2], DDD_TMB[::2],color='purple', s=120,zorder=-2)
 # ax.plot(D13CD_TMB2, DDD_TMB2, '--',color='purple', zorder=-2,
 #         linewidth=2.5)
 # ax.scatter(D13CD_TMB2[::2], DDD_TMB2[::2],color='purple', s=90,zorder=-2)
@@ -291,25 +291,25 @@ ax.xaxis.set_minor_locator(MultipleLocator(0.5))
 
 # Plot the bulk
 fig2,ax2=plt.subplots(figsize=(12,12))
-ax2.scatter(H2CO2_end[0],H2CO2_end[1], color='yellow',s=240, marker='s', edgecolors='black',
+ax2.scatter(H2CO2_end[0],H2CO2_end[1], color='yellow',s=360, marker='s', edgecolors='black',
            label=r'Hydrogenotrophic ($M. barkeri$)')
-ax2.scatter(H2CO2_end2[0], H2CO2_end2[1], color='red', s=240, marker='s', edgecolors='black',
+ax2.scatter(H2CO2_end2[0], H2CO2_end2[1], color='red', s=360, marker='s', edgecolors='black',
            label=r'Hydrogenotrophic (hyperthermopilic)')
-ax2.scatter(mix_MeOH_end[0],mix_MeOH_end[1], color='white', s=300, marker='^', edgecolors='black',
+ax2.scatter(mix_MeOH_end[0],mix_MeOH_end[1], color='white', s=420, marker='^', edgecolors='black',
            label=r'Methylotrophic (measured)')
-ax2.scatter(MeOH_pure[0],MeOH_pure[1], color='blue', s=240, marker='^', edgecolors='black',
+ax2.scatter(MeOH_pure[0],MeOH_pure[1], color='blue', s=360, marker='^', edgecolors='black',
            label=r'Methylotrophic (pure)',zorder=2)
-ax2.scatter(Acet_end[0],Acet_end[1], color='white', s=300, marker='D', edgecolors='black',
+ax2.scatter(Acet_end[0],Acet_end[1], color='white', s=420, marker='D', edgecolors='black',
            label=r'Acetoclastic (measured)')
-ax2.scatter(Acet_pure[0],Acet_pure[1], color='cyan', s=240, marker='D', edgecolors='black',
+ax2.scatter(Acet_pure[0],Acet_pure[1], color='cyan', s=360, marker='D', edgecolors='black',
            label=r'Acetoclastic (pure)')
-ax2.scatter(TMB['d13C_CH4'],TMB['dD_CH4'], color='white', s=300, marker='v', edgecolors='black',
+ax2.scatter(TMB['d13C_CH4'],TMB['dD_CH4'], color='white', s=420, marker='v', edgecolors='black',
            label=r'Methoxydotrophic (measured)')
-ax2.scatter(TMB_pure[0],TMB_pure[1], color='purple', s=240, marker='v', edgecolors='black',
+ax2.scatter(TMB_pure[0],TMB_pure[1], color='purple', s=360, marker='v', edgecolors='black',
            label=r'Methoxydotrophic (pure)')
-ax2.errorbar(Env_P['d13C_CH4'],Env_P['dD_CH4'],xerr=Env_P['cse'],yerr=Env_P['dse'], markersize=10,label=r'Environmental samples (Previous)', fmt='D', 
+ax2.errorbar(Env_P['d13C_CH4'],Env_P['dD_CH4'],xerr=Env_P['cse'],yerr=Env_P['dse'], markersize=14,label=r'Environmental samples (Previous)', fmt='D', 
             markerfacecolor='gray', alpha=0.7, markeredgecolor='black',markeredgewidth=2.5, ecolor='black', elinewidth=2.5, zorder=-1)
-ax2.errorbar(Env_coalbed['d13C_CH4'],Env_coalbed['dD_CH4'],xerr=Env_coalbed['cse'],yerr=Env_coalbed['dse'], markersize=10,label=r'Incubation with coal (Previous)', fmt='v', 
+ax2.errorbar(Env_coalbed['d13C_CH4'],Env_coalbed['dD_CH4'],xerr=Env_coalbed['cse'],yerr=Env_coalbed['dse'], markersize=14,label=r'Incubation with coal (Previous)', fmt='v', 
             markerfacecolor='gray', alpha=0.7, markeredgecolor='black',markeredgewidth=2.5, ecolor='black', elinewidth=2.5, zorder=-1)
 # Mixing in bulk
 def bulk_mixing(dD_1,d13C_1,dD_2, d13C_2):
